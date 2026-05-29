@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050a12;
+  --foreground: #f8ecd2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-cormorant);
+  --font-mono: var(--font-jetbrains-mono);
+
+  --color-ink-700: #152233;
+  --color-ink-800: #101a29;
+  --color-ink-900: #0b1320;
+  --color-ink-950: #050a12;
+
+  --color-gold-50: #fff1c7;
+  --color-gold-100: #f3d68a;
+  --color-gold-200: #e7bf61;
+  --color-gold-300: #d6a646;
+  --color-gold-400: #a8742d;
+
+  --color-cream-50: #fff9ec;
+  --color-cream-100: #f8ecd2;
+  --color-cream-200: #e7d5b7;
+  --color-cream-300: #c8b698;
+
+  --color-emerald-50: #e9fff7;
+  --color-emerald-800: #126454;
+  --color-emerald-900: #0f463c;
+
+  --color-burgundy-300: #c98288;
+  --color-burgundy-400: #a65b66;
+  --color-burgundy-700: #7d2b3d;
+  --color-burgundy-800: #5d2032;
+  --color-burgundy-900: #3b1424;
+
+  --color-silver-100: #e6e1d7;
+  --color-silver-300: #a7a59f;
+  --color-rose-100: #ffe2e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(90deg, rgba(214, 166, 70, 0.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(214, 166, 70, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, #07111e 0%, #050a12 48%, #07111e 100%);
+  background-size: 72px 72px, 72px 72px, 100% 100%;
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(214, 166, 70, 0.35);
+  color: #fff9ec;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.pattern-grid {
+  background-image:
+    linear-gradient(30deg, rgba(214, 166, 70, 0.28) 12%, transparent 12.5%, transparent 87%, rgba(214, 166, 70, 0.28) 87.5%, rgba(214, 166, 70, 0.28)),
+    linear-gradient(150deg, rgba(214, 166, 70, 0.22) 12%, transparent 12.5%, transparent 87%, rgba(214, 166, 70, 0.22) 87.5%, rgba(214, 166, 70, 0.22)),
+    linear-gradient(30deg, rgba(214, 166, 70, 0.22) 12%, transparent 12.5%, transparent 87%, rgba(214, 166, 70, 0.22) 87.5%, rgba(214, 166, 70, 0.22)),
+    linear-gradient(150deg, rgba(214, 166, 70, 0.22) 12%, transparent 12.5%, transparent 87%, rgba(214, 166, 70, 0.22) 87.5%, rgba(214, 166, 70, 0.22));
+  background-position:
+    0 0,
+    0 0,
+    28px 48px,
+    28px 48px;
+  background-size: 56px 96px;
+}
+
+.miniature-card-love,
+.miniature-art-love {
+  background:
+    linear-gradient(145deg, rgba(127, 36, 56, 0.82), rgba(15, 70, 60, 0.64)),
+    repeating-linear-gradient(45deg, rgba(248, 236, 210, 0.08) 0 2px, transparent 2px 12px);
+}
+
+.miniature-card-death,
+.miniature-art-death {
+  background:
+    linear-gradient(145deg, rgba(16, 26, 41, 0.92), rgba(91, 97, 109, 0.56)),
+    repeating-linear-gradient(90deg, rgba(231, 213, 183, 0.07) 0 1px, transparent 1px 11px);
+}
+
+.miniature-card-homeland,
+.miniature-art-homeland {
+  background:
+    linear-gradient(145deg, rgba(18, 59, 90, 0.92), rgba(15, 91, 79, 0.7)),
+    repeating-linear-gradient(135deg, rgba(214, 166, 70, 0.12) 0 2px, transparent 2px 14px);
+}
+
+.miniature-art::before,
+.miniature-art::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(243, 214, 138, 0.18);
+  pointer-events: none;
+}
+
+.miniature-art::after {
+  inset: 20px;
+  border-style: dashed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
